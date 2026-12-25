@@ -91,7 +91,7 @@ class IncomingCallListener : NotificationListenerService() {
 
     override fun onListenerDisconnected() {
         super.onListenerDisconnected()
-        requestRebind(NotificationListenerService.DEFAULT_BINDING_FLAGS)
+        requestRebind(android.content.ComponentName(this, IncomingCallListener::class.java))
     }
 
     private fun finishActive() {

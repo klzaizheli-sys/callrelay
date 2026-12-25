@@ -92,6 +92,6 @@ private fun RoleCard(
 }
 
 fun isListenerEnabled(context: android.content.Context): Boolean {
-    val enabled = android.app.NotificationManagerCompat.getEnabledListenerPackages(context)
+    val enabled = androidx.core.app.NotificationManagerCompat.getEnabledListenerPackages(context)
     return enabled.contains(context.packageName)
 }

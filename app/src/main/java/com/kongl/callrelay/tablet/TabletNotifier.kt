@@ -9,8 +9,9 @@ import android.media.AudioAttributes
 import android.media.RingtoneManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.kongl.callrelay.Channels
 import com.kongl.callrelay.R
+import com.kongl.callrelay.core.Channels
+import com.kongl.callrelay.core.RelayBus
 import com.kongl.callrelay.core.RelayEvent
 
 /** 平板端来电提醒：高优先级通知 + 全屏意图 + 铃声振动 */
@@ -78,7 +79,7 @@ object TabletNotifier {
         runCatching {
             NotificationManagerCompat.from(context).notify(Channels.NOTIF_INCOMING, notification)
         }.onFailure {
-            TabletState.log("通知发送失败，请检查通知权限: ${it.message}")
+            RelayBus.log("通知发送失败，请检查通知权限: ${it.message}")
         }
 
         // 部分 ROM 允许前台服务直接拉起提醒页，失败时由全屏通知兜底

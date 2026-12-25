@@ -90,7 +90,7 @@ private fun IncomingCallScreen(event: RelayEvent, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
     LaunchedEffect(Unit) {
-        haptic.performHapticFeedback(HapticFeedbackType.LONG_PRESS)
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
     }
 
     val caller = event.contactName.ifBlank { event.number.ifBlank { "未知号码" } }

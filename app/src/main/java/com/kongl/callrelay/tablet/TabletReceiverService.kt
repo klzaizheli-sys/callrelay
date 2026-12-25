@@ -7,7 +7,7 @@ import android.content.Intent
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import com.kongl.callrelay.Channels
+import com.kongl.callrelay.core.Channels
 import com.kongl.callrelay.R
 import com.kongl.callrelay.core.Prefs
 import com.kongl.callrelay.core.Protocol
